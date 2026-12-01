@@ -1,3 +1,0 @@
-# AI Use Disclosure — C1
-
-ChatGPT (GPT-6) was used to help organise and polish the report text, prepare the separate analysis-answer document, and create the LaTeX source structure from the experiment outputs supplied by the student. The numerical results and experiment descriptions in these files were taken from the supplied run log and figure files; no missing experimental values were estimated. The student must verify the report against the executed notebook, inspect the generated figures, reconcile the training-time discrepancy (144.5 minutes versus 12.0 minutes total runtime), and ensure they can explain the model, metrics, and analysis in a viva. The student is responsible for checking and approving all content before submission.
