@@ -1,0 +1,4 @@
+set,samples,fraud,fraud_percent
+train,12516,606,4.84
+validation,2682,130,4.85
+test,2682,130,4.85

@@ -1,0 +1,11 @@
+features,model,chosen,val_MAE,test_MAE,test_RMSE,test_R2,seconds
+metadata,Ridge,{'alpha': 1},1.8352,1.8295,2.3142,0.44,1.0396
+metadata,SGD,{'alpha': 1e-07},1.8446,1.8367,2.3199,0.4372,1.1669
+metadata,LightGBM,"{'num_leaves': 63, 'trees': 429}",1.7457,1.7491,2.2241,0.4827,18.0869
+text,Ridge,{'alpha': 1},1.3195,1.3236,1.686,0.7027,3.6153
+text,SGD,{'alpha': 1e-07},1.6024,1.6007,2.0236,0.5717,8.8165
+text,LightGBM,"{'num_leaves': 63, 'trees': 618}",1.3159,1.3107,1.6744,0.7068,1435.6122
+combined,Ridge,{'alpha': 1},1.1828,1.1703,1.4996,0.7648,21.1471
+combined,SGD,{'alpha': 1e-07},1.3613,1.3515,1.7308,0.6867,9.1693
+combined,LightGBM,"{'num_leaves': 63, 'trees': 742}",1.134,1.1226,1.4438,0.782,1453.3335
+none,Mean baseline,train mean = 88.435,2.525,2.529,3.0923,-0.0,0.0

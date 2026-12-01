@@ -1,0 +1,6 @@
+model,CV RMSE without FE,CV RMSE with FE,Test RMSE without FE,Test RMSE with FE,Test RMSE change,CV RMSE change
+Linear Regression,10.6271,7.0596,9.7965,6.5623,-3.2342,-3.5675
+Poly + Ridge,6.1797,4.8577,7.0987,5.7015,-1.3972,-1.322
+Random Forest,5.2842,5.2825,5.5294,5.3652,-0.1642,-0.0017
+Gradient Boosting,4.8119,4.7704,4.4022,4.1842,-0.218,-0.0414
+MLP,5.1721,4.6587,5.5114,5.0893,-0.4221,-0.5134

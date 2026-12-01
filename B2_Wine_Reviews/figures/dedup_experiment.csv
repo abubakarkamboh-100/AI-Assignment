@@ -1,0 +1,3 @@
+split,n_test,test_reviews_also_in_train_%,test_MAE,test_RMSE,test_R2
+with duplicates (raw),12998,12.1019,1.1627,1.483,0.7674
+de-duplicated (used),11999,0.0,1.1703,1.4996,0.7648

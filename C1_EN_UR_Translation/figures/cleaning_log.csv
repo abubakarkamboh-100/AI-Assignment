@@ -1,0 +1,9 @@
+step,pairs_after,removed
+raw training pairs,753913,0
+remove empty pairs,753913,0
+remove duplicate pairs,724408,29505
+remove length ratio > 3,719690,4718
+remove sentences longer than 30 tokens,432566,287124
+remove targets without Urdu script,431215,1351
+remove sources that also occur in validation/test,431215,0
+random subset used for training,80000,351215

@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+seaborn
+torch
+transformers
+datasets
+sentencepiece
+sacrebleu
+arabic-reshaper
+python-bidi
+jupyter
+ipykernel

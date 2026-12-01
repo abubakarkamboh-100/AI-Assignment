@@ -1,0 +1,21 @@
+model,class_weight,params,val_accuracy,val_macro_f1
+Logistic Regression,none,"{""C"": 0.3}",0.6378,0.3341
+Logistic Regression,none,"{""C"": 1}",0.6625,0.4138
+Logistic Regression,none,"{""C"": 3}",0.6631,0.4423
+Logistic Regression,none,"{""C"": 10}",0.6552,0.4583
+Logistic Regression,balanced,"{""C"": 0.3}",0.619,0.476
+Logistic Regression,balanced,"{""C"": 1}",0.6363,0.4907
+Logistic Regression,balanced,"{""C"": 3}",0.6452,0.4893
+Logistic Regression,balanced,"{""C"": 10}",0.6372,0.468
+Linear SVM,none,"{""C"": 0.03}",0.6181,0.2949
+Linear SVM,none,"{""C"": 0.1}",0.6516,0.3902
+Linear SVM,none,"{""C"": 0.3}",0.6625,0.4402
+Linear SVM,none,"{""C"": 1}",0.6499,0.446
+Linear SVM,balanced,"{""C"": 0.03}",0.659,0.4723
+Linear SVM,balanced,"{""C"": 0.1}",0.6673,0.4908
+Linear SVM,balanced,"{""C"": 0.3}",0.6622,0.4811
+Linear SVM,balanced,"{""C"": 1}",0.6419,0.4674
+Random Forest,none,"{""n_estimators"": 150, ""min_samples_leaf"": 1}",0.5907,0.2401
+Random Forest,none,"{""n_estimators"": 150, ""min_samples_leaf"": 3}",0.5822,0.2153
+Random Forest,balanced,"{""n_estimators"": 150, ""min_samples_leaf"": 1}",0.5842,0.2471
+Random Forest,balanced,"{""n_estimators"": 150, ""min_samples_leaf"": 3}",0.6449,0.4502

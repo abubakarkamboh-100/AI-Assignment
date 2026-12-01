@@ -1,0 +1,7 @@
+source_words,n_sentences,"BLEU | Model 1 (GRU+attention), greedy","chrF | Model 1 (GRU+attention), greedy","BLEU | Model 1 (GRU+attention), beam k=4","chrF | Model 1 (GRU+attention), beam k=4","BLEU | Model 2 (opus-mt-en-ur, pretrained)","chrF | Model 2 (opus-mt-en-ur, pretrained)"
+1-5,446,1.743,10.516,5.004,11.578,27.933,39.649
+6-10,457,4.501,18.099,5.72,18.824,25.003,42.457
+11-15,263,5.796,21.93,6.676,23.217,25.741,45.195
+16-20,206,7.157,23.817,8.305,25.229,23.855,45.186
+21-30,265,5.802,23.614,6.845,24.53,23.111,45.103
+31+,363,2.697,18.866,3.175,19.232,27.201,48.945

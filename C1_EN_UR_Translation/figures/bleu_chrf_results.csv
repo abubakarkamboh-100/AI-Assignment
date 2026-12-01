@@ -1,0 +1,4 @@
+system,sacreBLEU,chrF,bleu_brevity_penalty,bleu_sys_len,bleu_ref_len,mean_hyp_words
+"Model 1 (GRU+attention), greedy",4.781,20.09,0.822,38031,45480,18.256
+"Model 1 (GRU+attention), beam k=4",5.607,20.816,0.786,36665,45480,17.677
+"Model 2 (opus-mt-en-ur, pretrained)",25.727,46.417,1.0,49486,45480,23.142

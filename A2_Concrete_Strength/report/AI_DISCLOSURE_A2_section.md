@@ -1,0 +1,3 @@
+## A2 — Predicting Concrete Compressive Strength
+
+I used Claude (Anthropic) for generating and debugging the notebook code and PowerShell setup commands, and for drafting and typesetting the A2 report from the result tables produced by my notebook. The following parts were generated or substantially assisted by AI: the code cells of `A2_notebook.ipynb` and the text of the A2 report. I verified this content by running the notebook with Restart & Run All, reading each output and checking every number in the report against the saved CSV outputs in `figures/`. All experiments, results and analysis in this report were produced and checked by me, and I take full responsibility for this work.

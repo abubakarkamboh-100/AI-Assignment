@@ -1,0 +1,4 @@
+model,search_range
+Ridge,"alpha in [0.3, 1, 3, 10]"
+SGDRegressor,"alpha in [1e-07, 1e-06, 1e-05, 0.0001]; 50 epochs"
+LightGBM,"num_leaves in [31, 63]; lr 0.1; up to 1500 trees, early stopping 50 on validation"

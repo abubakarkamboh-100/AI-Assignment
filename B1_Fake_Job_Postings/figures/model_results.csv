@@ -1,0 +1,4 @@
+model,val_pr_auc,val_f1,threshold,test_precision,test_recall,test_f1,test_pr_auc,test_roc_auc,test_accuracy,test_TN,test_FP,test_FN,test_TP,tune_seconds
+Logistic Regression,0.9623,0.9141,0.5797,0.8906,0.8769,0.8837,0.9528,0.9933,0.9888,2538,14,16,114,14.3573
+Linear SVM,0.9618,0.9061,0.1572,0.9322,0.8462,0.8871,0.9518,0.9922,0.9896,2544,8,20,110,23.5335
+LightGBM,0.9626,0.9302,0.2694,0.9412,0.8615,0.8996,0.9585,0.9962,0.9907,2545,7,18,112,379.3388

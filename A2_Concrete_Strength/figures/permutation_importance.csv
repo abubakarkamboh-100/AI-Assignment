@@ -1,0 +1,9 @@
+feature,rmse_increase,std
+superplasticizer,1.7145,0.228
+fine_agg,1.8769,0.301
+coarse_agg,2.2742,0.2964
+water,3.6803,0.272
+fly_ash,4.6307,0.3411
+slag,9.156,0.4952
+age,10.1405,0.4388
+cement,12.8237,0.5797

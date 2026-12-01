@@ -1,0 +1,3 @@
+language,word_vocab_train,test_oov_token_rate,test_oov_type_rate
+English,38030,0.0513,0.2323
+Urdu,22649,0.0428,0.2442

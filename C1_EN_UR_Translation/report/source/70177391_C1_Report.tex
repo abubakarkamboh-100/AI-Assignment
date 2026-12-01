@@ -1,0 +1,86 @@
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage{amsmath}
+\title{C1: English--Urdu Neural Machine Translation}
+\author{\IEEEauthorblockN{Muhammad Abubakar}
+\IEEEauthorblockA{SAP ID: 70177391 \quad Section C\\
+The University of Lahore\\
+AI-101: Introduction to Artificial Intelligence}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This work evaluates English-to-Urdu neural machine translation using an 80,000-pair cleaned subset of OPUS-100. A bidirectional GRU encoder--decoder with Bahdanau attention was trained and evaluated with greedy and beam decoding, and compared with the pretrained Helsinki-NLP/opus-mt-en-ur model. On 2,000 test pairs, the pretrained model substantially outperformed the trained model.
+\end{abstract}
+
+\section{Introduction}
+English-to-Urdu translation is challenging because the languages differ in word order, morphology and writing direction. This work trains a GRU encoder--decoder with attention on OPUS-100 and compares its outputs with a pretrained Marian translation model.
+
+\section{Problem Statement}
+Given an English sentence $x$, the system generates an Urdu sequence $y$. This is supervised sequence-to-sequence learning. Performance is evaluated using sacreBLEU and chrF on a held-out test set.
+
+\section{Dataset Used}
+The dataset is the English--Urdu configuration of OPUS-100 from Hugging Face. Cleaning removes empty and duplicate pairs, pairs with length ratio greater than 3, sentences longer than 30 tokens, and target sentences without Urdu script. After cleaning, 431,215 pairs remained; an 80,000-pair subset was used for training, with 2,000 validation and 2,000 test pairs.
+
+\section{Dataset Statistics}
+The training subset has mean sentence lengths of 13.88 English words and 16.04 Urdu words. The test set means are 17.95 and 21.61 words, respectively. Word vocabularies contain 38,030 English and 22,649 Urdu tokens. SentencePiece uses an 8,000-token vocabulary for each language.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/Fig\_eda.png}
+\caption{Sentence-length distribution for the English and Urdu data.}
+\label{fig:eda}
+\end{figure}
+
+\section{Methodology}
+\subsection{Learning Setting}
+Model 1 is a bidirectional GRU encoder (256 hidden units per direction) and a GRU decoder (512 hidden units), with 256-dimensional embeddings and Bahdanau attention. SentencePiece BPE with vocabulary size 8,000 was used to reduce word-level OOV problems.
+
+\subsection{Data Split Approach}
+The random seed was 42. The training subset contains 80,000 pairs, and validation and test each contain 2,000 pairs. The supplied cleaning log reports no source sentence overlap with validation or test in the raw training split. Early stopping used validation loss with patience 2.
+
+\subsection{Parameter Settings}
+Adam was used with learning rate 0.001, batch size 128, dropout 0.3 and gradient clipping 1.0. Teacher forcing ratio was 1.0. Training stopped after epoch 7, with best validation loss at epoch 5. Model 1 has 12,402,496 parameters. Decoding compared greedy search with beam search ($k=4$).
+
+\section{Results and Analysis}
+\begin{table}[t]
+\centering
+\caption{Test-set results on 2,000 sentence pairs.}
+\label{tab:results}
+\begin{tabular}{lrr}
+\toprule
+System & BLEU & chrF\\
+\midrule
+GRU attention, greedy & 4.781 & 20.090\\
+GRU attention, beam $k=4$ & 5.607 & 20.816\\
+Pretrained opus-mt-en-ur & \textbf{25.727} & \textbf{46.417}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig\_report.png}
+\caption{BLEU and chrF comparison of the trained and pretrained systems.}
+\label{fig:results}
+\end{figure}
+
+Beam search improved Model 1 by 0.826 BLEU and 0.726 chrF, but the pretrained model remained ahead by 20.120 BLEU and 25.601 chrF points. Model 1 showed repeated-trigram rates of 22.15\% (greedy) and 23.95\% (beam), Latin-letter output rates of 13.05\% and 11.30\%, and UNK rates of 13.35\% and 11.25\%. The pretrained model had 8.20\% repeated trigrams, 1.40\% Latin-letter output and no UNK symbols.
+
+Across source-length buckets, beam search improved Model 1 BLEU in each bucket. Its beam BLEU was highest for 16--20-word inputs (8.30) and lowest for inputs longer than 31 words (3.17). The pretrained model scored between 23.11 and 27.93 BLEU across buckets. The pretrained model likely benefits from larger-scale pretraining; it may have encountered related OPUS data, but the supplied results cannot establish exact test-set contamination. Examples also show repetition, semantic errors and omissions in Model 1. Word-order errors are plausible but are not separately quantified by the supplied indicators.
+
+\section{Conclusion}
+Beam search modestly improved the trained GRU-attention system, but its translation quality remained low. The pretrained Marian model was substantially stronger. Future work should use more training data, improve model capacity and decoding, and investigate possible overlap with pretraining corpora.
+
+\section*{AI Use Disclosure}
+ChatGPT (GPT-6) helped organise and polish report text, prepare the analysis document and create the LaTeX source from supplied experiment outputs. The student should verify all content against the executed notebook, inspect figures, reconcile the reported training-time discrepancy, and ensure they can explain the results.
+
+\begin{thebibliography}{4}
+\bibitem{opus100} Helsinki-NLP, ``OPUS-100,'' Hugging Face Datasets, configuration en-ur. \url{https://huggingface.co/datasets/Helsinki-NLP/opus-100}.
+\bibitem{marian} Helsinki-NLP, ``opus-mt-en-ur,'' Hugging Face Model Hub. \url{https://huggingface.co/Helsinki-NLP/opus-mt-en-ur}.
+\bibitem{post} M. Post, ``A Call for Clarity in Reporting BLEU Scores,'' in Proc. WMT, 2018.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,11 @@
+model,class_weight,search_range,chosen
+Logistic Regression,none,"C=[0.01, 0.1, 1, 10, 100]",C=10
+Logistic Regression,balanced,"C=[0.01, 0.1, 1, 10, 100]",C=100
+k-NN,none,"n_neighbors=[3, 5, 7, 11, 15, 21]; weights=['uniform', 'distance']",n_neighbors=15; weights=distance
+SVM (RBF),none,"C=[1, 10, 100]; gamma=[0.01, 0.05, 0.1]",C=100; gamma=0.05
+SVM (RBF),balanced,"C=[1, 10, 100]; gamma=[0.01, 0.05, 0.1]",C=100; gamma=0.01
+Random Forest,none,"n_estimators=[200, 400]; max_depth=[None, 10, 20]; min_samples_leaf=[1, 2]",max_depth=None; min_samples_leaf=1; n_estimators=200
+Random Forest,balanced,"n_estimators=[200, 400]; max_depth=[None, 10, 20]; min_samples_leaf=[1, 2]",max_depth=10; min_samples_leaf=2; n_estimators=200
+Hist Gradient Boosting,none,"learning_rate=[0.05, 0.1]; max_iter=[100, 200]; max_leaf_nodes=[15, 31]",learning_rate=0.05; max_iter=200; max_leaf_nodes=15
+Hist Gradient Boosting,balanced,"learning_rate=[0.05, 0.1]; max_iter=[100, 200]; max_leaf_nodes=[15, 31]",learning_rate=0.05; max_iter=100; max_leaf_nodes=31
+MLP,none,"hidden_layer_sizes=[(64,), (128, 64)]; alpha=[0.0001, 0.01]","alpha=0.01; hidden_layer_sizes=(64,)"

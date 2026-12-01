@@ -1,0 +1,5 @@
+system,mean_words,length_ratio_vs_ref,empty_output_pct,repeated_trigram_pct,contains_latin_letters_pct,contains_unk_symbol_pct
+"Model 1 (GRU+attention), greedy",18.26,0.84,0.0,22.15,13.05,13.35
+"Model 1 (GRU+attention), beam k=4",17.68,0.82,0.0,23.95,11.3,11.25
+"Model 2 (opus-mt-en-ur, pretrained)",23.14,1.07,0.0,8.2,1.4,0.0
+Reference (for comparison),21.61,1.0,0.0,5.7,10.95,0.0

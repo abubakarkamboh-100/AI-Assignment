@@ -1,0 +1,21 @@
+,coef
+cat__industry_Accounting,3.221
+cat__industry_Oil & Energy,2.86
+cat__country_PL,2.632
+bin__description_missing,2.546
+cat__country_AU,2.197
+cat__country_US,2.14
+bin__location_missing,1.366
+cat__country_missing,1.366
+bin__company_profile_missing,1.304
+cat__function_Administrative,1.202
+cat__function_Health Care Provider,-5.296
+cat__country_GR,-4.867
+cat__industry_Internet,-4.207
+cat__employment_type_Temporary,-3.061
+cat__industry_Computer Software,-2.561
+cat__industry_Education Management,-2.436
+bin__requirements_missing,-2.435
+cat__country_NZ,-2.328
+cat__required_experience_Associate,-2.25
+cat__required_education_Vocational,-1.769

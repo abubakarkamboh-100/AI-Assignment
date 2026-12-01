@@ -1,0 +1,11 @@
+model,features,cv_rmse_mean,cv_rmse_std,test_RMSE,test_MAE,test_R2,fit_seconds
+Linear Regression,without FE,10.6271,0.4772,9.7965,7.7456,0.6276,5.519
+Poly + Ridge,without FE,6.1797,0.5097,7.0987,5.0037,0.8044,2.9411
+Random Forest,without FE,5.2842,0.3977,5.5294,3.795,0.8813,94.98
+Gradient Boosting,without FE,4.8119,0.487,4.4022,2.8416,0.9248,36.9598
+MLP,without FE,5.1721,0.481,5.5114,3.7381,0.8821,40.9623
+Linear Regression,with FE,7.0596,0.5275,6.5623,5.2949,0.8329,0.1067
+Poly + Ridge,with FE,4.8577,0.4547,5.7015,4.0787,0.8738,0.9464
+Random Forest,with FE,5.2825,0.3092,5.3652,3.6941,0.8883,101.5382
+Gradient Boosting,with FE,4.7704,0.3681,4.1842,2.7424,0.9321,46.1087
+MLP,with FE,4.6587,0.5937,5.0893,3.5637,0.8995,38.674
