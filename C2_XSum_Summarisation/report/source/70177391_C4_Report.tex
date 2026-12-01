@@ -1,0 +1,26 @@
+% Source outline for 70177391_C4_Report.pdf.
+% PDF was laid out using the supplied report section order and IEEE-style compact format.
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[margin=15mm]{geometry}
+\usepackage{graphicx,booktabs}
+\title{Abstractive Text Summarisation: GRU with Attention and T5-small}
+\author{Muhammad Abubakar\\SAP ID: 70177391 \quad Section C}
+\date{AI-101 | C4}
+\begin{document}\maketitle
+\section{Introduction}
+Compare Lead-1, GRU with Bahdanau attention, and fine-tuned T5-small on XSum.
+\section{Problem Statement}
+Supervised sequence-to-sequence generation from a news article to a one-sentence summary.
+\section{Dataset Used}
+EdinburghNLP/XSum; sampled split sizes 19,994/1,000/1,000; seed 42.
+\section{Dataset Statistics}
+See figures/01\_dataset\_statistics.png and figures/dataset\_statistics.csv.
+\section{Methodology}
+Lead-1 baseline; trained GRU encoder-decoder with attention; fine-tuned T5-small.
+\section{Results and Analysis}
+See figures/rouge\_results.csv, loss logs, and analysis answers in C4\_Analysis\_Answers.md.
+\section{Conclusion}
+T5-small gives the best reported ROUGE scores and lower repetition.
+\section*{AI Use Disclosure}
+ChatGPT assisted with report wording and supporting files. Results were supplied by the student and should be verified against the notebook.
+\end{document}

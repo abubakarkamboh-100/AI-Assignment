@@ -1,0 +1,7 @@
+quality,image,sentence_bleu4,generated,reference_1,model_and_decoding
+good,2710563762_06d48329d7.jpg,0.595,a group of people are playing basketball,a girl basketball player wearing blue is blocking another girl player wearing yellow,"Model 2 (EfficientNet-B0), beam k=3"
+good,1937104503_313d22a2d0.jpg,0.581,a black and white dog is running through the water,a black and white dog is playing in water,"Model 2 (EfficientNet-B0), beam k=3"
+good,843616798_5ab0ecb525.jpg,0.517,a black and white dog is running through the grass,a black and white dog is herding a group of sheep on a dusty road,"Model 2 (EfficientNet-B0), beam k=3"
+poor,86542183_5e312ae4d4.jpg,0.02,a man in a red jacket is skiing down a snowy hill,two boys play hockey on a frozen pond,"Model 2 (EfficientNet-B0), beam k=3"
+poor,2424976964_98f58a0618.jpg,0.016,a man in a blue shirt is standing in front of a building,five young people on the street two sharing a bicycle,"Model 2 (EfficientNet-B0), beam k=3"
+poor,3400186336_37043a2f5b.jpg,0.016,a young boy in a red shirt is running through a grassy field,a group of people with gloves on working on large colorful squares,"Model 2 (EfficientNet-B0), beam k=3"

@@ -1,0 +1,2 @@
+images_train/val/test,train_captions,caption_words_mean,caption_words_median,caption_words_p95,caption_words_max,vocab_before_threshold,vocab_after_min_freq_5,tokens_kept_pct
+6000/1000/1091,30000,10.83,10.0,18.0,37,7434,2553,97.47

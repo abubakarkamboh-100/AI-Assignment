@@ -1,0 +1,4 @@
+split,articles,article_words_mean,article_words_median,article_words_p95,summary_words_mean,summary_words_median,summary_words_p95,compression_ratio_mean,novel_bigrams_pct,boilerplate_removed
+train,19994,374.46,295.0,931.0,21.09,21.0,30.0,18.96,82.56,1162
+validation,1000,361.95,282.5,920.25,20.99,21.0,29.0,18.25,82.89,62
+test,1000,378.3,289.0,910.25,21.04,21.0,29.05,19.33,82.71,60

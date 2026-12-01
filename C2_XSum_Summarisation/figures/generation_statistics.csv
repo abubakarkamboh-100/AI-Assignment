@@ -1,0 +1,5 @@
+system,avg_words,summaries_with_repeated_trigram_pct,summaries_with_repeated_bigram_pct,novel_bigrams_pct,summaries_with_unk_pct
+Reference,21.04,0.2,3.1,82.71,
+Lead-1,20.14,0.6,5.0,0.0,
+Model 1 (GRU+attention),22.38,19.3,46.6,86.03,40.5
+Model 2 (t5-small),17.82,0.7,8.6,53.98,

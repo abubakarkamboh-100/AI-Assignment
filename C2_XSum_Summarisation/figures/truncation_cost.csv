@@ -1,0 +1,2 @@
+articles_longer_than_400_tokens_pct,reference_word_types_found_in_full_article_pct,reference_word_types_found_in_first_400_tokens_pct,coverage_lost_by_truncation_points
+43.1,62.48,59.49,2.99

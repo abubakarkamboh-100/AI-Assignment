@@ -1,0 +1,8 @@
+model,decoding,distinct_words,distinct_captions,distinct_captions_pct,mean_words,most_common_caption,its_count
+Model 1 (ResNet-50),greedy,178,452,41.43,10.9,a dog is running through the grass,76
+Model 1 (ResNet-50),beam k=3,198,488,44.73,10.79,a black and white dog is running through the grass,86
+Model 1 (ResNet-50),beam k=5,195,462,42.35,10.79,a black and white dog is running through the grass,108
+Model 2 (EfficientNet-B0),greedy,171,442,40.51,10.83,a dog is running through the grass,69
+Model 2 (EfficientNet-B0),beam k=3,192,468,42.9,10.94,a black and white dog is running through the grass,80
+Model 2 (EfficientNet-B0),beam k=5,194,418,38.31,10.88,a black and white dog is running through the grass,89
+Human references (all 5 per image),-,3359,5445,99.82,10.76,a little girl rides a tricycle,2

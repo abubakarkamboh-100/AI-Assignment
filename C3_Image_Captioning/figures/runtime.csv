@@ -1,0 +1,2 @@
+platform,device,Model 1 (ResNet-50)_train_minutes,Model 2 (EfficientNet-B0)_train_minutes
+Google Colab,Tesla T4,1.84,1.82

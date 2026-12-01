@@ -1,0 +1,45 @@
+\documentclass[10pt,conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\title{C3: Image Captioning with CNN Encoder and LSTM Decoder}
+\author{\IEEEauthorblockN{Muhammad Abubakar}
+\IEEEauthorblockA{SAP ID: 70177391 \quad Section C\\The University of Lahore\\AI-101: Introduction to Artificial Intelligence}}
+\begin{document}\maketitle
+\begin{abstract}
+This work evaluates image captioning on Flickr8k using frozen ResNet-50 and EfficientNet-B0 encoders with a shared LSTM merge decoder. On the test set, ResNet-50 with beam search ($k=3$) achieved the highest BLEU-4 score of 18.24.
+\end{abstract}
+\section{Introduction}
+Image captioning combines computer vision and language generation. Two frozen CNN encoders and an LSTM merge decoder were evaluated on Flickr8k.
+\section{Problem Statement}
+Given an image $I$, generate a natural-language sequence $y$. The task is supervised image-to-text generation, evaluated using corpus BLEU-1 to BLEU-4 against five references.
+\section{Dataset Used}
+Flickr8k contains 8,091 images with five captions each. The image-level split is 6,000/1,000/1,091 for train/validation/test. Captions were lowercased, punctuation removed, and start/end tokens added. Vocabulary size was 7,434 before minimum-frequency thresholding and 2,553 afterward (2,557 including special tokens).
+\section{Dataset Statistics}
+Mean caption length was 10.83 words, median 10, 95th percentile 18, and maximum 37. The training set contains 30,000 captions. The UNK target shares were 2.31\%, 2.83\%, and 2.96\% for train, validation, and test.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/01_caption_statistics.png}\caption{Caption statistics.}\end{figure}
+\section{Methodology}
+Model 1 uses frozen ImageNet ResNet-50 features (2,048 dimensions); Model 2 uses frozen EfficientNet-B0 features (1,280 dimensions). Both use a 256-dimensional image projection and word embedding, 256-unit LSTM, dense ReLU layer and softmax over 2,557 tokens. Adam learning rate was 0.001, batch size 128, dropout 0.5, gradient clipping 5.0, teacher forcing, maximum 30 epochs and early-stopping patience 3. Seed was 42.
+\section{Results and Analysis}
+\begin{table}[t]\centering\caption{Test corpus BLEU scores}\begin{tabular}{lrrrr}\toprule System & B1 & B2 & B3 & B4\\\midrule
+ResNet greedy&54.24&36.47&23.45&15.16\\
+ResNet beam 3&58.30&40.06&27.05&18.24\\
+ResNet beam 5&57.76&39.46&26.57&17.83\\
+EfficientNet greedy&55.48&37.36&23.68&15.18\\
+EfficientNet beam 3&57.26&39.22&26.26&17.64\\
+EfficientNet beam 5&57.48&39.38&26.52&17.92\\\bottomrule\end{tabular}\end{table}
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/03_bleu_test.png}\caption{Test BLEU comparison.}\end{figure}
+Beam search improved BLEU-4 over greedy decoding for both encoders. ResNet-50 with beam 3 achieved the highest test BLEU-4 (18.24). Both models produced repetitive captions: generated distinct-word counts were 171--198, compared with 3,359 across human references. Number words appeared in 0.00--0.55\% of generated captions versus 19.93\% in references; colour terms appeared in 65.54--71.22\% versus 35.14\%. “Man” appeared in 37.40--39.05\% of greedy captions versus 20.26\% of references, indicating a gender-word skew. Beam search improved n-gram overlap but did not eliminate generic captions.
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/02_loss_curves.png}\caption{Training and validation loss curves.}\end{figure}
+\section{Conclusion}
+ResNet-50 with beam 3 produced the best test BLEU-4, while both systems showed low diversity and weaknesses in counting and gender grounding. Spatial attention and stronger visual-language pretraining are possible next steps.
+\section*{AI Use Disclosure}
+ChatGPT helped organise and polish report text and analysis from supplied experiment outputs. The student should verify the report against the executed notebook and is responsible for the final submission.
+\begin{thebibliography}{6}
+\bibitem{flickr} M. Hodosh, P. Young, and J. Hockenmaier, ``Framing Image Description as a Ranking Task,'' JAIR, vol. 47, 2013.
+\bibitem{resnet} K. He et al., ``Deep Residual Learning for Image Recognition,'' CVPR, 2016.
+\bibitem{effnet} M. Tan and Q. V. Le, ``EfficientNet,'' ICML, 2019.
+\bibitem{bleu} K. Papineni et al., ``BLEU: a Method for Automatic Evaluation of Machine Translation,'' ACL, 2002.
+\end{thebibliography}
+\end{document}

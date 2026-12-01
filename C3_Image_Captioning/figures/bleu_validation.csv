@@ -1,0 +1,7 @@
+model,decoding,BLEU-1,BLEU-2,BLEU-3,BLEU-4
+Model 1 (ResNet-50),greedy,56.6,38.15,24.14,15.51
+Model 1 (ResNet-50),beam k=3,59.1,40.37,27.04,18.12
+Model 1 (ResNet-50),beam k=5,58.57,39.59,26.52,17.73
+Model 2 (EfficientNet-B0),greedy,57.16,38.42,24.12,15.23
+Model 2 (EfficientNet-B0),beam k=3,58.85,40.28,27.09,18.31
+Model 2 (EfficientNet-B0),beam k=5,58.57,39.79,26.65,17.9

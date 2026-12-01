@@ -1,0 +1,5 @@
+model,setting
+Model 1,"frozen ResNet-50 (ImageNet, 2048-d avg-pool feature) + merge decoder: image dense 256, embedding 256, LSTM 256, add + dense 256 + ReLU + softmax over 2557 words"
+Model 2,"frozen EfficientNet-B0 (ImageNet, 1280-d feature) + the same merge decoder"
+Training (both),"Adam lr 0.001, batch 128 captions, dropout 0.5, grad clip 5.0, teacher forcing, max 30 epochs, early stopping patience 3 on validation loss, seed 42"
+Decoding,greedy; beam search k=3 and k=5 (final hypothesis = best length-normalised log-probability); max 35 tokens

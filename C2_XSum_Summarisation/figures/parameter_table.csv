@@ -1,0 +1,4 @@
+model,setting
+Lead-1,first sentence of the cleaned article (no training)
+Model 1,"bi-GRU encoder (hidden 256 per direction), GRU decoder (hidden 512), Bahdanau attention (dim 256), embeddings 256, dropout 0.3, vocab 20000 words (train only), article <= 400 tokens, summary <= 40 tokens, Adam lr 0.001, batch 64, grad clip 1.0, teacher forcing (ratio 1.0), up to 15 epochs, early stopping patience 3 on validation loss, greedy decoding"
+Model 2,"t5-small fine-tuned 3 epochs, AdamW lr 0.0003, weight decay 0.01, linear schedule with 100 warm-up steps, batch 16, input <= 512 tokens, target <= 64 tokens, prefix 'summarize: ', fp32, best epoch by validation loss; decoding: beam 4, no_repeat_ngram_size 3, max_new_tokens 64"
